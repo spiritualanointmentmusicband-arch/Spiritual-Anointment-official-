@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Spiritual Anointment Music Band</title>
+    <style>
+        :root {
+            --bg-black: #0b0c10;
+            --surface-dark: #14171f;
+            --surface-elevated: #1c202b;
+            --gold: #e5c158;
+            --text-light: #f5f6f8;
+            --text-muted: #a6adb8;
+            --border-subtle: rgba(229, 193, 88, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.65;
+            color: var(--text-light);
+            background-color: var(--bg-black);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            background-color: rgba(11, 12, 16, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            min-width: 0;
+        }
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            min-width: 0;
+        }
+        .brand-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .brand-sub {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+        .logo-img {
+            height: 40px;
+            width: auto;
+            max-width: 110px;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .logo-fallback {
+            display: none;
+            height: 40px;
+            padding: 0 10px;
+            border-radius: 8px;
+            background: rgba(229, 193, 88, 0.14);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1px;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .drawer-btn {
+            background: rgba(229, 193, 88, 0.12);
+            color: var(--gold);
+            border: 1px solid var(--border-subtle);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .drawer-btn:hover {
+            background: var(--gold);
+            color: var(--bg-black);
+        }
+
+        /* Half-screen Right Side Drawer */
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(2px);
+            z-index: 1999;
+        }
+        .drawer-backdrop.open { display: block; }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 50vw;
+            min-width: 220px;
+            max-width: 420px;
+            height: 100vh;
+            overflow-y: auto;
+            background-color: #12151d;
+            border-left: 1px solid var(--border-subtle);
+            box-shadow: -8px 0 28px rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.26s ease;
+        }
+        .side-drawer.open { right: 0; }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .drawer-header span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .close-drawer-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .close-drawer-btn:hover {
+            color: var(--bg-black);
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+        .drawer-nav {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .drawer-nav a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 14px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .drawer-nav a:hover, .drawer-nav a.active {
+            background-color: var(--gold);
+            color: var(--bg-black);
+        }
+
+        .hero {
+            background: radial-gradient(circle at top, #1f2536 0%, #0b0c10 72%);
+            text-align: center;
+            padding: 75px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .hero-logo-box {
+            max-width: 220px;
+            margin: 0 auto 24px;
+            padding: 20px;
+            border: 1.5px solid var(--gold);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .hero-logo-img {
+            max-width: 100%;
+            max-height: 120px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .hero-logo-fallback {
+            display: none;
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            padding: 18px 8px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+        .hero p.subtitle {
+            font-size: 14px;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+        .container { max-width: 980px; margin: 0 auto; padding: 45px 20px; flex: 1; width: 100%; }
+        .section-heading {
+            font-size: 20px; font-weight: 700; color: var(--gold);
+            margin-bottom: 16px; padding-left: 12px;
+            border-left: 3px solid var(--gold); text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .card {
+            background: var(--surface-dark); padding: 26px; border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); margin-bottom: 34px;
+        }
+        .video-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px;
+        }
+        .video-card {
+            display: block;
+            text-decoration: none;
+            background: var(--surface-dark); border-radius: 12px; overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .video-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+
+        .video-banner {
+            position: relative;
+            background: linear-gradient(145deg, #161a24, #090a0d);
+            height: 175px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .video-banner img.yt-banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        .video-banner.has-banner img.yt-banner-img {
+            display: block;
+        }
+        .banner-template {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            gap: 6px;
+        }
+        .video-banner.has-banner .banner-template {
+            display: none;
+        }
+        .banner-badge {
+            background: rgba(229, 193, 88, 0.14);
+            color: var(--gold);
+            border: 1px solid var(--border-subtle);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .banner-title {
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .banner-sub {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .video-info { padding: 16px; }
+        .video-info h3 { font-size: 16px; color: var(--text-light); }
+        footer {
+            background-color: #07080b; color: var(--text-muted);
+            text-align: center; padding: 26px 20px; margin-top: auto;
+            border-top: 1px solid var(--border-subtle); font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+
+    <aside id="sideDrawer" class="side-drawer" aria-label="Navigation Drawer">
+        <div class="drawer-header">
+            <span>Menu</span>
+            <button type="button" class="close-drawer-btn" onclick="closeDrawer()" aria-label="Close Menu">&times;</button>
+        </div>
+        <ul class="drawer-nav">
+            <li><a href="index.html" class="active" onclick="closeDrawer()">Home</a></li>
+            <li><a href="lyrics.html" onclick="closeDrawer()">Lyrics</a></li>
+            <li><a href="members.html" onclick="closeDrawer()">Band Members</a></li>
+            <li><a href="social.html" onclick="closeDrawer()">Social Media</a></li>
+            <li><a href="about.html" onclick="closeDrawer()">About</a></li>
+        </ul>
+    </aside>
+
+    <header>
+        <a href="index.html" class="brand-group" title="Home">
+            <img src="SA.png" alt="Spiritual Anointment Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="logo-fallback">SAMB</span>
+            <span class="brand-text">
+                <span class="brand-name">Spiritual Anointment</span>
+                <span class="brand-sub">Music Band</span>
+            </span>
+        </a>
+        <button type="button" class="drawer-btn" onclick="openDrawer()" aria-label="Open Menu">&#9776;</button>
+    </header>
+
+    <section class="hero">
+        <h1>Spiritual Anointment</h1>
+        <p class="subtitle">MUSIC BAND</p>
+    </section>
+
+    <div class="container">
+        <div class="section-heading">Scripture &amp; Inspiration</div>
+        <div class="card">
+            <p style="font-style: italic; font-size: 17px; color: #e6e8ec;">
+                Giving thanks to the Lord and singing praises unto the Most High through spirit-filled music.
+            </p>
+        </div>
+
+        <div class="section-heading">Biography</div>
+        <div class="card">
+            <p style="color: var(--text-muted);">
+                Spiritual Anointment is a Christian music band formed on October 1, 2025, in Kerala.
+                Founded by Alan V Mathew and Jeevan R Sethu, the band shares faith, love, and hope through
+                worship and contemporary music.
+            </p>
+        </div>
+
+        <div class="section-heading">New Releases</div>
+        <div class="video-grid">
+            <a href="#" data-youtube="YOUR_YOUTUBE_LINK_1" target="_blank" rel="noopener noreferrer" class="video-card">
+                <div class="video-banner">
+                    <img alt="Release 1 Banner" class="yt-banner-img">
+                    <div class="banner-template">
+                        <span class="banner-badge">Latest Release #1</span>
+                        <span class="banner-title">En Jeevane Nee</span>
+                        <span class="banner-sub">Add YouTube link to load banner</span>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>En Jeevane Nee | Music &amp; Lyrics</h3>
+                </div>
+            </a>
+
+            <a href="#" data-youtube="YOUR_YOUTUBE_LINK_2" target="_blank" rel="noopener noreferrer" class="video-card">
+                <div class="video-banner">
+                    <img alt="Release 2 Banner" class="yt-banner-img">
+                    <div class="banner-template">
+                        <span class="banner-badge">Latest Release #2</span>
+                        <span class="banner-title">Parishudham Nin Naamam</span>
+                        <span class="banner-sub">Add YouTube link to load banner</span>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Parishudham Nin Naamam</h3>
+                </div>
+            </a>
+
+            <a href="#" data-youtube="YOUR_YOUTUBE_LINK_3" target="_blank" rel="noopener noreferrer" class="video-card">
+                <div class="video-banner">
+                    <img alt="Release 3 Banner" class="yt-banner-img">
+                    <div class="banner-template">
+                        <span class="banner-badge">Latest Release #3</span>
+                        <span class="banner-title">Nin Snehathinte, Yeshuve</span>
+                        <span class="banner-sub">Add YouTube link to load banner</span>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Nin Snehathinte, Yeshuve</h3>
+                </div>
+            </a>
+
+            <a href="#" data-youtube="YOUR_YOUTUBE_LINK_4" target="_blank" rel="noopener noreferrer" class="video-card">
+                <div class="video-banner">
+                    <img alt="Release 4 Banner" class="yt-banner-img">
+                    <div class="banner-template">
+                        <span class="banner-badge">Latest Release #4</span>
+                        <span class="banner-title">New Release 4</span>
+                        <span class="banner-sub">Add YouTube link to load banner</span>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>New Release 4</h3>
+                </div>
+            </a>
+
+            <a href="#" data-youtube="YOUR_YOUTUBE_LINK_5" target="_blank" rel="noopener noreferrer" class="video-card">
+                <div class="video-banner">
+                    <img alt="Release 5 Banner" class="yt-banner-img">
+                    <div class="banner-template">
+                        <span class="banner-badge">Latest Release #5</span>
+                        <span class="banner-title">New Release 5</span>
+                        <span class="banner-sub">Add YouTube link to load banner</span>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>New Release 5</h3>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p style="color: var(--gold); font-weight: 600;">God As Provide This Music Band</p>
+        <p style="margin-top: 6px;">&copy; 2026 Spiritual Anointment Music Band. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openDrawer() {
+            document.getElementById('sideDrawer').classList.add('open');
+            document.getElementById('drawerBackdrop').classList.add('open');
+        }
+        function closeDrawer() {
+            document.getElementById('sideDrawer').classList.remove('open');
+            document.getElementById('drawerBackdrop').classList.remove('open');
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeDrawer();
+        });
+
+        function extractYouTubeId(url) {
+            if (!url) return null;
+            const trimmed = url.trim();
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([A-Za-z0-9_-]{11})/,
+                /youtu\.be\/([A-Za-z0-9_-]{11})/,
+                /youtube\.com\/embed\/([A-Za-z0-9_-]{11})/,
+                /youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/,
+                /youtube\.com\/live\/([A-Za-z0-9_-]{11})/
+            ];
+            for (const pattern of patterns) {
+                const match = trimmed.match(pattern);
+                if (match && match[1]) return match[1];
+            }
+            return null;
+        }
+
+        function loadYouTubeBanners() {
+            document.querySelectorAll('.video-card').forEach(card => {
+                const rawUrl = card.getAttribute('data-youtube') || '';
+                const bannerBox = card.querySelector('.video-banner');
+                const img = card.querySelector('.yt-banner-img');
+                const subText = card.querySelector('.banner-sub');
+                const videoId = extractYouTubeId(rawUrl);
+
+                if (videoId) {
+                    card.href = rawUrl.trim();
+                    if (navigator.onLine) {
+                        const hqUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+                        img.onload = function() {
+                            bannerBox.classList.add('has-banner');
+                        };
+                        img.onerror = function() {
+                            bannerBox.classList.remove('has-banner');
+                            if (subText) subText.textContent = 'Banner unavailable offline / check link';
+                        };
+                        img.src = hqUrl;
+                    } else {
+                        bannerBox.classList.remove('has-banner');
+                        if (subText) subText.textContent = 'Connect network to load YouTube banner';
+                    }
+                } else {
+                    card.href = '#';
+                    bannerBox.classList.remove('has-banner');
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', loadYouTubeBanners);
+        window.addEventListener('online', loadYouTubeBanners);
+        window.addEventListener('offline', loadYouTubeBanners);
+    </script>
+</body>
+</html>

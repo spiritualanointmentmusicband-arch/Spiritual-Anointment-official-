@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Members - Spiritual Anointment Music Band</title>
+    <style>
+        :root {
+            --bg-black: #0b0c10;
+            --surface-dark: #14171f;
+            --gold: #e5c158;
+            --text-light: #f5f6f8;
+            --text-muted: #a6adb8;
+            --border-subtle: rgba(229, 193, 88, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.65; color: var(--text-light); background-color: var(--bg-black);
+            display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
+        }
+        header {
+            background-color: rgba(11, 12, 16, 0.96); backdrop-filter: blur(8px);
+            padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 1000;
+        }
+        .brand-group {
+            display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0;
+        }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+        .brand-name {
+            font-size: 13px; font-weight: 700; color: var(--text-light);
+            letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .brand-sub {
+            font-size: 9px; font-weight: 700; color: var(--gold);
+            letter-spacing: 1.6px; text-transform: uppercase;
+        }
+        .logo-img {
+            height: 40px; width: auto; max-width: 110px;
+            object-fit: contain; display: block; border-radius: 6px; flex-shrink: 0;
+        }
+        .logo-fallback {
+            display: none; height: 40px; padding: 0 10px; border-radius: 8px;
+            background: rgba(229, 193, 88, 0.14); border: 1px solid var(--gold);
+            color: var(--gold); font-weight: 800; font-size: 12px; letter-spacing: 1px;
+            align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .drawer-btn {
+            background: rgba(229, 193, 88, 0.12); color: var(--gold);
+            border: 1px solid var(--border-subtle); width: 40px; height: 40px;
+            border-radius: 8px; font-size: 20px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; flex-shrink: 0;
+        }
+        .drawer-btn:hover { background: var(--gold); color: var(--bg-black); }
+
+        /* Half-screen Right Side Drawer */
+        .drawer-backdrop {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(2px); z-index: 1999;
+        }
+        .drawer-backdrop.open { display: block; }
+
+        .side-drawer {
+            position: fixed; top: 0; right: -100%; width: 50vw; min-width: 220px; max-width: 420px;
+            height: 100vh; overflow-y: auto; background-color: #12151d;
+            border-left: 1px solid var(--border-subtle); box-shadow: -8px 0 28px rgba(0, 0, 0, 0.7);
+            z-index: 2000; padding: 20px 14px; display: flex; flex-direction: column;
+            transition: right 0.26s ease;
+        }
+        .side-drawer.open { right: 0; }
+
+        .drawer-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle);
+        }
+        .drawer-header span {
+            font-size: 13px; font-weight: 700; color: var(--gold);
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .close-drawer-btn {
+            background: rgba(255, 255, 255, 0.05); color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.14); width: 32px; height: 32px;
+            border-radius: 6px; font-size: 18px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;
+        }
+        .close-drawer-btn:hover {
+            color: var(--bg-black); background: var(--gold); border-color: var(--gold);
+        }
+        .drawer-nav { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+        .drawer-nav a {
+            display: block; text-decoration: none; color: var(--text-light);
+            font-size: 14px; font-weight: 600; padding: 11px 14px;
+            border-radius: 8px; transition: all 0.2s ease;
+        }
+        .drawer-nav a:hover, .drawer-nav a.active { background-color: var(--gold); color: var(--bg-black); }
+
+        .container { max-width: 980px; margin: 0 auto; padding: 45px 20px; flex: 1; width: 100%; }
+        .section-heading {
+            font-size: 22px; font-weight: 700; color: var(--gold);
+            margin-bottom: 24px; padding-left: 12px;
+            border-left: 3px solid var(--gold); text-transform: uppercase;
+        }
+        .members-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+        }
+        .member-card {
+            background: var(--surface-dark); border-radius: 12px; padding: 14px; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .member-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+        .member-photo-box {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background-color: #0e1017;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+        }
+        .member-photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 6px;
+            display: block;
+        }
+        .member-photo-fallback {
+            display: none; padding: 12px; text-align: center; color: var(--text-muted); font-size: 13px;
+        }
+        .member-card h3 { font-size: 18px; color: var(--text-light); }
+        footer {
+            background-color: #07080b; color: var(--text-muted);
+            text-align: center; padding: 26px 20px; margin-top: auto;
+            border-top: 1px solid var(--border-subtle); font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+
+    <aside id="sideDrawer" class="side-drawer" aria-label="Navigation Drawer">
+        <div class="drawer-header">
+            <span>Menu</span>
+            <button type="button" class="close-drawer-btn" onclick="closeDrawer()" aria-label="Close Menu">&times;</button>
+        </div>
+        <ul class="drawer-nav">
+            <li><a href="index.html" onclick="closeDrawer()">Home</a></li>
+            <li><a href="lyrics.html" onclick="closeDrawer()">Lyrics</a></li>
+            <li><a href="members.html" class="active" onclick="closeDrawer()">Band Members</a></li>
+            <li><a href="social.html" onclick="closeDrawer()">Social Media</a></li>
+            <li><a href="about.html" onclick="closeDrawer()">About</a></li>
+        </ul>
+    </aside>
+
+    <header>
+        <a href="index.html" class="brand-group" title="Home">
+            <img src="SA.png" alt="Spiritual Anointment Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="logo-fallback">SAMB</span>
+            <span class="brand-text">
+                <span class="brand-name">Spiritual Anointment</span>
+                <span class="brand-sub">Music Band</span>
+            </span>
+        </a>
+        <button type="button" class="drawer-btn" onclick="openDrawer()" aria-label="Open Menu">&#9776;</button>
+    </header>
+
+    <div class="container">
+        <div class="section-heading">Band Members</div>
+        <div class="members-grid">
+            <div class="member-card">
+                <div class="member-photo-box">
+                    <img src="alan.jpg" alt="Alan V Mathew" class="member-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="member-photo-fallback">[Photo: Alan V Mathew]</span>
+                </div>
+                <h3>Alan V Mathew</h3>
+            </div>
+
+            <div class="member-card">
+                <div class="member-photo-box">
+                    <img src="jeevan.jpg" alt="Jeevan R Sethu" class="member-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="member-photo-fallback">[Photo: Jeevan R Sethu]</span>
+                </div>
+                <h3>Jeevan R Sethu</h3>
+            </div>
+
+            <div class="member-card">
+                <div class="member-photo-box">
+                    <img src="john.jpg" alt="John Samuel" class="member-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="member-photo-fallback">[Photo: John Samuel]</span>
+                </div>
+                <h3>John Samuel</h3>
+            </div>
+
+            <div class="member-card">
+                <div class="member-photo-box">
+                    <img src="reshma.jpg" alt="Reshma" class="member-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="member-photo-fallback">[Photo: Reshma]</span>
+                </div>
+                <h3>Reshma</h3>
+            </div>
+
+            <div class="member-card">
+                <div class="member-photo-box">
+                    <img src="ancy.jpg" alt="Ancy Joseph" class="member-photo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="member-photo-fallback">[Photo: Ancy Joseph]</span>
+                </div>
+                <h3>Ancy Joseph</h3>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="color: var(--gold); font-weight: 600;">God As Provide This Music Band</p>
+        <p style="margin-top: 6px;">&copy; 2026 Spiritual Anointment Music Band. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openDrawer() {
+            document.getElementById('sideDrawer').classList.add('open');
+            document.getElementById('drawerBackdrop').classList.add('open');
+        }
+        function closeDrawer() {
+            document.getElementById('sideDrawer').classList.remove('open');
+            document.getElementById('drawerBackdrop').classList.remove('open');
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeDrawer();
+        });
+    </script>
+</body>
+</html>
